@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+                <div class="form-card">
+                    <h3>Send Us a Message</h3>
+
+                    <form method="POST"
+                          action="{{ url_for('contact') }}">
+
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="Enter your name"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="Enter your email"
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Message</label>
+                            <textarea name="message"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Write your message..."
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary-custom w-100">
+                            Send Message
+                        </button>
+
+                    </form>
+
+                    <p class="small-note mt-3">
+                        This demo displays a confirmation message.
+                        It does not send an actual email or store messages.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

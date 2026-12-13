@@ -1,0 +1,231 @@
+
+{% extends "base.html" %}
+
+{% block title %}ShopEase | Discover Your Style{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="text-uppercase fw-bold small" style="letter-spacing: 3px;">
+            THE NEW COLLECTION
+        </span>
+
+        <h1>Discover a World of Better Choices.</h1>
+
+        <p>
+            Explore thoughtfully selected essentials, timeless styles
+            and everyday favourites, all in one place.
+        </p>
+
+        <a href="{{ url_for('shop') }}" class="btn btn-light">
+            Explore Collection →
+        </a>
+    </div>
+</section>
+
+
+<!-- TRUST STRIP -->
+<section class="container py-4">
+    <div class="row text-center g-3">
+        <div class="col-6 col-md-3">
+            <strong>✦ Curated Products</strong>
+            <p class="small text-secondary mb-0">Selected with care</p>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <strong>↗ Easy Shopping</strong>
+            <p class="small text-secondary mb-0">Simple and convenient</p>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <strong>◇ Secure Experience</strong>
+            <p class="small text-secondary mb-0">Designed for simplicity</p>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <strong>♡ Everyday Essentials</strong>
+            <p class="small text-secondary mb-0">Something for everyone</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <p class="text-uppercase small fw-bold" style="letter-spacing: 3px;">
+                EXPLORE OUR STORE
+            </p>
+
+            <h2>Shop by Category</h2>
+
+            <p>Find something you'll love.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+                <a href="{{ url_for('shop', category='Fashion') }}"
+                   class="category-card d-block">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+                         alt="Fashion collection">
+                    <h3>Fashion ↗</h3>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="{{ url_for('shop', category='Electronics') }}"
+                   class="category-card d-block">
+                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700"
+                         alt="Electronics collection">
+                    <h3>Electronics ↗</h3>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="{{ url_for('shop', category='Accessories') }}"
+                   class="category-card d-block">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
+                         alt="Accessories collection">
+                    <h3>Accessories ↗</h3>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="{{ url_for('shop', category='Home') }}"
+                   class="category-card d-block">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700"
+                         alt="Home collection">
+                    <h3>Home & Living ↗</h3>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" style="background: #f0ebe5;">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 section-heading">
+
+            <div>
+                <p class="text-uppercase small fw-bold"
+                   style="letter-spacing: 3px;">
+                    HANDPICKED FOR YOU
+                </p>
+
+                <h2>Featured Collection</h2>
+
+                <p>Everyday favourites worth discovering.</p>
+            </div>
+
+            <a href="{{ url_for('shop') }}"
+               class="btn btn-outline-dark">
+                View All Products →
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for product in products %}
+
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <div class="product-card">
+
+                        <a href="{{ url_for('product', product_id=product.id) }}">
+                            <img src="{{ product.image }}"
+                                 alt="{{ product.name }}">
+                        </a>
+
+                        <div class="card-body">
+
+                            <p class="text-uppercase small mb-2"
+                               style="letter-spacing: 1px;">
+                                {{ product.category }}
+                            </p>
+
+                            <h5>{{ product.name }}</h5>
+
+                            <p class="price mb-3">
+                                ₹{{ "%.2f"|format(product.price) }}
+                            </p>
+
+                            <a href="{{ url_for('add_to_cart', product_id=product.id) }}"
+                               class="btn btn-primary w-100">
+                                Add to Cart
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="col-12 text-center py-5">
+                    <h5>No featured products available.</h5>
+                    <a href="{{ url_for('shop') }}"
+                       class="btn btn-primary mt-3">
+                        Explore Shop
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROMOTIONAL BANNER -->
+<section class="container section">
+
+    <div class="p-5 rounded-4 text-white"
+         style="background: #581c32;">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-md-8">
+
+                <p class="small text-uppercase fw-bold"
+                   style="letter-spacing: 3px; color: #d9bfc9;">
+                    THE SHOPEASE EXPERIENCE
+                </p>
+
+                <h2 style="font-family: 'Playfair Display', serif;
+                           font-size: clamp(30px, 4vw, 45px);">
+                    Make Every Shopping Moment Count.
+                </h2>
+
+                <p class="mb-0" style="color: #e4d4da;">
+                    Discover a thoughtfully organised collection
+                    of products for your everyday life.
+                </p>
+
+            </div>
+
+            <div class="col-md-4 text-md-end">
+
+                <a href="{{ url_for('shop') }}"
+                   class="btn btn-light">
+                    Start Shopping →
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

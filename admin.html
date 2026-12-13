@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">STORE MANAGEMENT</p>
+        <h1>Admin Dashboard</h1>
+        <p>Manage products and view demo orders.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="form-card mb-5">
+            <h3>Add New Product</h3>
+
+            <form method="POST" action="{{ url_for('admin') }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Product Name</label>
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Category</label>
+                        <select name="category"
+                                class="form-select"
+                                required>
+                            <option value="">Choose category</option>
+                            <option>Clothing</option>
+                            <option>Electronics</option>
+                            <option>Accessories</option>
+                            <option>Home & Living</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Price (₹)</label>
+                        <input type="number"
+                               name="price"
+                               min="1"
+                               step="0.01"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Image URL</label>
+                        <input type="url"
+                               name="image"
+                               class="form-control"
+                               placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Description</label>
+                        <textarea name="description"
+                                  class="form-control"
+                                  rows="3"
+                                  required></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Featured Product?</label>
+                        <select name="featured" class="form-select">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit"
+                                class="btn btn-primary-custom">
+                            Add Product
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-section">
+            <h3>Manage Products</h3>
+
+            <div class="table-responsive">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product['id'] }}</td>
+                            <td>{{ product['name'] }}</td>
+                            <td>{{ product['category'] }}</td>
+                            <td>₹{{ "%.2f"|format(product['price']) }}</td>
+                            <td>
+                                <form method="POST"
+                                      action="{{ url_for('delete_product', product_id=product['id']) }}"
+                                      onsubmit="return confirm('Delete this product?');">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No products available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="admin-section mt-5">
+            <h3>Customer Orders</h3>
+
+            <div class="table-responsive">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>#{{ order['id'] }}</td>
+                            <td>{{ order['customer_name'] }}</td>
+                            <td>{{ order['email'] }}</td>
+                            <td>{{ order['items'] }}</td>
+                            <td>₹{{ "%.2f"|format(order['total']) }}</td>
+                            <td>{{ order['order_date'] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6">No orders have been placed yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <p class="small-note mt-4">
+            Demo limitation: this admin page has no login protection.
+            Do not publish it publicly until authentication and access
+            controls have been added.
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

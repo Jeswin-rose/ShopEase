@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Shop | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">DISCOVER YOUR FAVOURITES</p>
+        <h1>Our Collection</h1>
+        <p>Explore products across different categories.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        <form action="{{ url_for('shop') }}" method="GET"
+              class="shop-filter row g-3 mb-5">
+
+            <div class="col-md-6">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Search products..."
+                       value="{{ search }}">
+            </div>
+
+            <div class="col-md-4">
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+
+                    {% for category in categories %}
+                    <option value="{{ category['category'] }}"
+                        {% if selected_category == category['category'] %}
+                            selected
+                        {% endif %}>
+                        {{ category['category'] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit"
+                        class="btn btn-primary-custom w-100">
+                    Search
+                </button>
+            </div>
+        </form>
+
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="product-card">
+
+                    <a href="{{ url_for('product', product_id=product['id']) }}">
+                        <div class="product-image">
+                            <img src="{{ product['image'] }}"
+                                 alt="{{ product['name'] }}">
+                        </div>
+                    </a>
+
+                    <div class="product-info">
+                        <p class="product-category">
+                            {{ product['category'] }}
+                        </p>
+
+                        <h5>{{ product['name'] }}</h5>
+
+                        <p class="product-price">
+                            ₹{{ "%.2f"|format(product['price']) }}
+                        </p>
+
+                        <form action="{{ url_for('add_to_cart', product_id=product['id']) }}"
+                              method="POST">
+                            <button type="submit"
+                                    class="btn btn-outline-custom w-100">
+                                Add to Cart
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5">
+                <h4>No products found.</h4>
+                <p>Try another search or category.</p>
+                <a href="{{ url_for('shop') }}"
+                   class="btn btn-primary-custom">
+                    View All Products
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

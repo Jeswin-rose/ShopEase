@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">ALMOST THERE</p>
+        <h1>Checkout</h1>
+        <p>Enter your details to place your demo order.</p>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-7">
+                <div class="form-card">
+                    <h3>Delivery Details</h3>
+
+                    <form method="POST"
+                          action="{{ url_for('checkout') }}">
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="Enter your full name"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="Enter your email"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel"
+                                   name="phone"
+                                   class="form-control"
+                                   placeholder="Enter your phone number"
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Delivery Address</label>
+                            <textarea name="address"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Enter your complete address"
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary-custom w-100">
+                            Place Demo Order
+                        </button>
+
+                    </form>
+
+                    <p class="small-note mt-3">
+                        This educational project records orders in a local
+                        database. It does not process real payments.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="summary-card">
+                    <h4>Your Order</h4>
+
+                    {% for item in cart_products %}
+                    <div class="summary-line">
+                        <span>
+                            {{ item.product['name'] }}
+                            × {{ item.quantity }}
+                        </span>
+
+                        <span>
+                            ₹{{ "%.2f"|format(item.subtotal) }}
+                        </span>
+                    </div>
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="summary-line total-line">
+                        <strong>Total</strong>
+                        <strong>₹{{ "%.2f"|format(total) }}</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Order Successful | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="section-padding">
+    <div class="container">
+        <div class="success-card text-center">
+
+            <div class="success-icon">✓</div>
+
+            <p class="eyebrow">ORDER CONFIRMED</p>
+
+            <h1>Thank you, {{ customer_name }}!</h1>
+
+            <p>Your demo order has been recorded successfully.</p>
+
+            <div class="order-number">
+                Order Number: <strong>#{{ order_id }}</strong>
+            </div>
+
+            <p class="small-note">
+                This is an educational shopping website.
+                No real payment or delivery has been arranged.
+            </p>
+
+            <a href="{{ url_for('shop') }}"
+               class="btn btn-primary-custom mt-3">
+                Continue Shopping
+            </a>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

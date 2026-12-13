@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product['name'] }} | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="section-padding">
+    <div class="container">
+
+        <a href="{{ url_for('shop') }}" class="back-link">
+            ← Back to Shop
+        </a>
+
+        <div class="row align-items-center g-5 mt-2">
+
+            <div class="col-lg-6">
+                <div class="detail-image">
+                    <img src="{{ product['image'] }}"
+                         alt="{{ product['name'] }}">
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <p class="eyebrow">{{ product['category'] }}</p>
+
+                <h1 class="detail-title">
+                    {{ product['name'] }}
+                </h1>
+
+                <h3 class="detail-price">
+                    ₹{{ "%.2f"|format(product['price']) }}
+                </h3>
+
+                <p class="detail-description">
+                    {{ product['description'] }}
+                </p>
+
+                <form action="{{ url_for('add_to_cart', product_id=product['id']) }}"
+                      method="POST">
+                    <button type="submit" class="btn btn-primary-custom">
+                        Add to Cart
+                    </button>
+                </form>
+
+                <div class="product-extra-info mt-4">
+                    <p>✓ Carefully selected product</p>
+                    <p>✓ Simple and convenient shopping</p>
+                    <p>✓ Secure order record for this demo</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
