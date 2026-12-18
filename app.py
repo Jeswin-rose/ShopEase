@@ -465,6 +465,12 @@ def contact():
 
 # ---------------- START APPLICATION ----------------
 
+
+# ---------------- START APPLICATION ----------------
+
+# Initialize database whenever the app starts,
+# including when deployed using Gunicorn.
+initialize_database()
+
 if __name__ == "__main__":
-    initialize_database()
     app.run(debug=True)
